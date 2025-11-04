@@ -1,0 +1,24 @@
+name: Bootstrap branches
+on:
+  push:
+    branches: [ main ]
+permissions:
+  contents: write
+jobs:
+  create-branches:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Create develop, stage, release if missing
+        run: |
+          set -euo pipefail
+          git fetch origin
+          for BR in develop stage release; do
+            if git ls-remote --heads origin "$BR" | grep -q "$BR"; then
+              echo "Branch $BR already exists"
+            else
+              git push origin "HEAD:refs/heads/$BR"
+            fi
+          done

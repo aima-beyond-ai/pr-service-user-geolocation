@@ -1,0 +1,25 @@
+{
+  "name": "pr-service",
+  "dockerComposeFile": "docker-compose.yml",
+  "service": "app",
+  "overrideCommand": true,
+  "workspaceFolder": "/workspace",
+  "postCreateCommand": "/usr/local/bin/post-create.sh",
+  "customizations": {
+    "jetbrains": {
+      "settings": {
+        "com.intellij:app:GeneralSettings.autoSaveIfInactive": true,
+        "com.intellij:app:HttpConfigurable.use_proxy_pac": true,
+        "org.intellij.plugins.markdown:app:MarkdownCodeFoldingSettings.collapseFrontMatter": false,
+        "org.intellij.plugins.markdown:app:MarkdownCodeFoldingSettings.collapseLinks": false,
+        "org.intellij.plugins.markdown:app:MarkdownCodeFoldingSettings.collapseTableOfContents": false
+      }
+    },
+    "vscode": {
+      "extensions": [
+        "ms-python.python",
+        "ms-python.vscode-pylance"
+      ]
+    }
+  }
+}

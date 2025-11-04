@@ -1,0 +1,12 @@
+services:
+  app:
+    build:
+      context: ..
+      dockerfile: .devcontainer/Dockerfile
+    container_name: pr-service
+    command: python app.py
+    working_dir: /workspace
+    volumes:
+      - ..:/workspace:cached
+    env_file:
+      - ${HOME}/.aima/.env.dev
